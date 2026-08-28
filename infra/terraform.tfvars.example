@@ -1,0 +1,16 @@
+org_id          = "583335391053"
+billing_account = "0103B8-D03828-CD3FE7"
+admin_email     = "rasikea.abeyratne@gmail.com"
+
+# After the first apply, set this to terraform output -raw project_id so the
+# Billing Budgets API has a quota project (user ADC requirement).
+# quota_project   = "phoenix-fv-demo-xxxx"
+
+# Optional: set a hostname after creating a DNS A record to the VM IP.
+# demo_hostname  = "visualiser-demo.example.com"
+
+# Optional: create the project under a folder instead of the org root.
+# folder_id      = "123456789012"
+
+# If WordPress is tight on 1 GB RAM during demos:
+# machine_type   = "e2-small"

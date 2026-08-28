@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-plugin-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: plugin/package-lock.json
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+
+      - name: PHP syntax check
+        run: find plugin -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Build versioned plugin ZIP
+        run: bash scripts/build-zip.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phoenix-frame-visualiser
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error

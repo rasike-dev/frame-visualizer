@@ -1,0 +1,26 @@
+#cloud-config
+# Reference cloud-init for a generic Debian host.
+# On Google Compute Engine Debian images the guest agent runs the `startup-script`
+# metadata key instead (see compute.tf). This file is kept as the portable
+# equivalent of that bootstrap.
+
+hostname: pfv-demo
+manage_etc_hosts: true
+package_update: false
+package_upgrade: false
+
+bootcmd:
+  - [bash, -lc, "if [ ! -f /swapfile ]; then fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile; fi"]
+  - [bash, -lc, "grep -q '/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab"]
+
+write_files:
+  - path: /opt/pfv/bootstrap.sh
+    encoding: b64
+    permissions: "0755"
+    owner: root:root
+    content: ${bootstrap_b64}
+
+runcmd:
+  - [bash, /opt/pfv/bootstrap.sh]
+
+final_message: "Phoenix FV demo cloud-init finished after $UPTIME seconds"
